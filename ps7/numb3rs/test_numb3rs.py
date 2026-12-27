@@ -1,0 +1,16 @@
+from numb3rs import validate
+
+def test_ip_format():
+    assert validate(r"0.0.0.0") == True
+    assert validate(r"0.0.0.0.0") == False
+    assert validate(r"0.0.0") == False
+    assert validate(r"0.0") == False
+    assert validate(r"0") == False
+
+def test_ip_range():
+    assert validate(r"255.0.0.100") == True
+    assert validate(r"255.0.0.1000") == False
+    assert validate(r"256.0.0.10") == False
+    assert validate(r"255.512.0.1") == False
+
+
